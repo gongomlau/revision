@@ -1,0 +1,47 @@
+<div class="page-container">
+    <h2>Detalle del libro</h2>
+    
+    <!-- Contenido -->
+    <ng-container *ngIf="!loading && book; else loadingTpl">
+        
+        <h1>{{ book.title }}</h1>
+        <img
+            class="book-cover--detail"
+        
+            [src]="book.coverUrl"
+            alt="Portada del libro"
+        />
+
+        
+        <p><strong>Autor:</strong> {{ book.author }}</p>
+        <p><strong>Año:</strong> {{ book.year }}</p>
+        <p *ngIf="book.pages"><strong>Páginas:</strong> {{ book.pages }}</p>
+        <p><strong>Sinopsis:</strong><br>
+            {{ book.synopsis }}
+        </p>
+        <p><strong>Valoración:</strong> {{ book.rating }}/5
+        </p>
+        <p><strong>Comentario: </strong><br>
+            {{ book.comment }}
+        </p>
+
+        <!-- Acciones -->
+        <div>
+            <button 
+                class="button-secondary" 
+                [routerLink]="['/my-books']">
+                Volver
+            </button>
+            <button 
+            [routerLink]="['/my-books/edit', book.id]">
+            Editar
+            </button>
+        </div>
+
+    </ng-container>
+
+    <ng-template #loadingTpl>
+        <p> Cargando libro... </p>
+    </ng-template>
+
+</div>

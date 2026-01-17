@@ -1,0 +1,45 @@
+<div class="page-container">
+    <h2>Editar libro</h2>
+
+    <div *ngIf = "book">
+
+    <img
+        class="book-cover"
+        *ngIf="book.coverUrl" 
+        [src]="book.coverUrl" 
+        alt="Portada"
+        width="120" />
+
+    <form class="form-group" (ngSubmit)="updateBook()">
+
+        <label>Título</label>
+        <input type="text" [(ngModel)]="book.title" name="title" required>
+
+        <label>Autor</label>
+        <input type="text" [(ngModel)]="book.author" name="author" required>
+
+        <label>Año</label>
+        <input type="number" [(ngModel)]="book.year" name="year">
+
+        <label>Páginas</label>
+        <input type="number" [(ngModel)]="book.pages" name="pages">
+
+        <label>Sinopsis</label>
+        <textarea [(ngModel)]="book.synopsis" name="synopsis"></textarea>
+
+        <label>Valoración</label>
+        <input type="number" [(ngModel)]="book.rating" name="rating" min="0" max="5">
+
+        <label>Comentarios</label>
+        <textarea [(ngModel)]="book.comment" name="comment"></textarea>
+
+        <label>Portada (URL)</label>
+        <input type="text" [(ngModel)]="book.coverUrl" name="coverUrl">
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+    </div>
+    <div>
+        <button class="button-secondary"routerLink="/my-books">Volver</button>
+    </div>
+</div>

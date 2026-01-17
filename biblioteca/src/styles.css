@@ -1,0 +1,159 @@
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tipografía y fondo */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* Encabezado */
+header, footer{
+  background: #1F618D;
+  color:white;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+}
+h1{
+    color:#1F618D;
+    margin: 20px 0;
+}
+p{
+  margin: 5px 0;
+}
+/* Contenedor principal */
+main {
+  max-width: 65%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Enlaces */
+a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Botones */
+button {
+  padding: 6px 12px;
+  margin: 5px;
+  background-color: #0066cc;
+  font-size: medium;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #004c99;
+}
+
+.button-secondary {
+  background-color: #777;
+}
+
+.button-secondary:hover {
+  background-color: #555;
+}
+
+/* Inputs */
+input, textarea {
+  width: 100%;
+  padding: 6px;
+  margin: 4px 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Labels */
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+/* Contenedores de página */
+.page-container {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 6px;
+  max-width: 600px;
+  margin: 20px auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Portadas de libros */
+.book-cover--list {
+  height: 260px;          
+  width: auto;           
+  max-width: 180px;      
+  object-fit: contain;   
+  display: block;
+}
+
+.book-cover--detail {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+.cont-img {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Formularios */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Lista de libros */
+.book-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.book-card h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.book-card p {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #555;
+}

@@ -1,0 +1,15 @@
+<h2>Mi biblioteca</h2>
+<ul class="book-list">
+    <li *ngFor="let book of myBooks" class="book-card">
+    
+    <img class="book-cover--list" alt="Portada" *ngIf="book.coverUrl" [src]="book.coverUrl || 'img/default-cover.jpg'">
+    
+        <h3>{{ book.title }}</h3>        <p>{{ book.author }}</p>
+        
+    <span class="botonera">
+    <button type="button" [routerLink]="['/my-books', book.id]">Detalle</button>
+    <button type="button" [routerLink]="['/my-books/edit', book.id]">Editar</button>
+    <button type="button" (click)="deleteBook(book.id!)">Eliminar</button>
+    </span>
+    </li>
+</ul>

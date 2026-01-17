@@ -1,0 +1,30 @@
+<h2>Búsqueda de libros</h2>
+
+<input
+  type="text"
+  [(ngModel)]="query"
+  placeholder="Buscar libros..."
+/>
+
+<button type="button" (click)="search()">Buscar</button>
+
+<ul class="book-list">
+  <li class="book-card" *ngFor="let book of books">
+    
+    <img
+        class="book-cover--list"
+       *ngIf="book?.coverUrl" 
+        [src]="book.coverUrl"
+        alt="Portada"
+    />
+    
+    
+    <strong>{{ book.title }}</strong><br>
+    
+    Autor: {{ book.author }}<br>
+    Año: {{ book.year }}<br>
+    <button type="button" (click)="addToMyLibrary(book)">
+        Añadir a mi biblioteca
+    </button>
+  </li>
+</ul>
